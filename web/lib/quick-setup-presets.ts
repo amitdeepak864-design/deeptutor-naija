@@ -124,7 +124,7 @@ export const MORE_PROVIDERS: QuickProviderPreset[] = [
     nameKey: "quickSetup.vendor.gemini.name",
     taglineKey: "quickSetup.vendor.gemini.tagline",
     keyUrl: "https://aistudio.google.com/apikey",
-    recommendedModels: ["gemini-2.5-flash", "gemini-2.5-pro"],
+    recommendedModels: ["gemini-flash-latest", "gemini-3.8-flash"],
   },
   {
     id: "openrouter",
