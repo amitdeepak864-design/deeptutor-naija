@@ -222,3 +222,59 @@ def test_client_ip_header_only_trusted_from_frontend_proxy():
     proxies = frozenset({"127.0.0.1"})
     assert client_ip(trusted, proxies) == "102.89.1.7"
     assert client_ip(spoofed, proxies) == "41.58.3.3"
+
+
+def _catalog(active_profile="p-gemini", active_model="m-flash"):
+    return {
+        "services": {
+            "llm": {
+                "active_profile_id": active_profile,
+                "active_model_id": active_model,
+                "profiles": [
+                    {"id": "p-codex", "owner_bound": True, "models": [{"id": "m-codex"}]},
+                    {
+                        "id": "p-gemini",
+                        "models": [{"id": "m-pro"}, {"id": "m-flash"}],
+                    },
+                ],
+            }
+        }
+    }
+
+
+def test_students_get_the_active_ai_model_automatically(nt_env, monkeypatch):
+    from deeptutor.multi_user import model_access
+    from deeptutor.multi_user.grants import load_grant
+
+    # No model set up yet: the student is created without one.
+    monkeypatch.setattr(model_access, "admin_catalog", lambda: {"services": {}})
+    h = nt_env.make_student("early", "dev-early-0001")
+    uid = nt_env.client.get("/api/naijatutor/me", headers=h).json()["user_id"]
+    assert load_grant(uid)["models"]["llm"] == []
+
+    # The admin sets up a model; the student's next visit picks it up.
+    monkeypatch.setattr(model_access, "admin_catalog", _catalog)
+    nt_env.client.get("/api/naijatutor/me", headers=h)
+    grant = load_grant(uid)
+    assert grant["models"]["llm"] == [{"profile_id": "p-gemini", "model_ids": ["m-flash"]}]
+    assert grant["exec_enabled"] is False
+
+    # New sign-ups get it immediately; an explicit admin choice wins over the default.
+    h2 = nt_env.make_student("later", "dev-later-0002")
+    uid2 = nt_env.client.get("/api/naijatutor/me", headers=h2).json()["user_id"]
+    assert load_grant(uid2)["models"]["llm"][0]["model_ids"] == ["m-flash"]
+
+
+def test_explicit_student_model_choice_and_account_bound_profiles(nt_env, monkeypatch):
+    from deeptutor.multi_user import model_access
+    from deeptutor.naijatutor import students
+    from deeptutor.naijatutor.settings import save_admin_settings
+
+    # An account-bound profile (a personal sign-in) is never shared with students.
+    monkeypatch.setattr(model_access, "admin_catalog", lambda: _catalog("p-codex", "m-codex"))
+    assert students.default_student_model() == ("p-gemini", ["m-pro"])
+
+    save_admin_settings(
+        {"student_model_grant": {"profile_id": "p-x", "model_ids": ["m-y"]}}, actor="admin"
+    )
+    assert students.default_student_model() == ("p-x", ["m-y"])

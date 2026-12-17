@@ -73,7 +73,7 @@ sqlite3 data/system/naijatutor/naijatutor.db ".backup '/backups/naijatutor-$(dat
 2. Open the site. The **first account** is created at `/register` and becomes the
    **administrator**. Student sign-up (`/signup`) is refused until this exists.
 3. As admin, open **Settings → Models** and add your AI provider and model.
-4. Open **/naija/admin → Limits & features → AI model for new students** and enter
+4. Students automatically use the model you selected. To give them a different one, open **/naija/admin → Limits & features → AI model for students** and enter
    the profile id and model id(s) students may use. New sign-ups get this grant
    automatically. (Existing students: **/admin/users** → grant the model.)
 5. Review demo limits, premium fair-use limits and sign-up limits on the same page.

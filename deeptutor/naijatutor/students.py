@@ -77,9 +77,65 @@ def _clean_profile(payload: dict[str, Any], *, partial: bool) -> dict[str, Any]:
     return out
 
 
+def default_student_model() -> tuple[str, list[str]] | None:
+    """Which AI model students may use: the admin's explicit choice, else the active model.
+
+    With no explicit choice in /naija/admin, students get the model the admin set
+    up and selected in Settings (e.g. through Quick setup), so a new server needs
+    no ids typed by hand. Account-bound profiles (personal sign-ins) are never shared.
+    """
+    cfg = load_admin_settings()["student_model_grant"]
+    if cfg.get("profile_id") and cfg.get("model_ids"):
+        return str(cfg["profile_id"]), [str(m) for m in cfg["model_ids"]]
+    from deeptutor.multi_user.model_access import admin_catalog, is_owner_bound
+
+    llm = (admin_catalog().get("services") or {}).get("llm") or {}
+    usable = [
+        p
+        for p in llm.get("profiles") or []
+        if isinstance(p, dict)
+        and p.get("id")
+        and p.get("models")
+        and not p.get("provider_only")
+        and not is_owner_bound(p)
+    ]
+    profile = next((p for p in usable if p["id"] == llm.get("active_profile_id")), None)
+    profile = profile or (usable[0] if usable else None)
+    if profile is None:
+        return None
+    models = [m for m in profile["models"] if isinstance(m, dict) and m.get("id")]
+    model = next((m for m in models if m["id"] == llm.get("active_model_id")), None)
+    model = model or (models[0] if models else None)
+    if model is None:
+        return None
+    return str(profile["id"]), [str(model["id"])]
+
+
+def ensure_student_model_grant(user_id: str) -> bool:
+    """Give a student with no AI model the default one. Returns True if a grant was written."""
+    from deeptutor.multi_user.grants import load_grant, save_grant
+    from deeptutor.multi_user.identity import load_users
+
+    record = next((r for r in load_users().values() if str(r.get("id")) == user_id), None)
+    if not record or record.get("role") != "student":
+        return False
+    grant = load_grant(user_id)
+    if (grant.get("models") or {}).get("llm"):
+        return False  # already has a model (set at signup or by an admin): leave it alone
+    choice = default_student_model()
+    if choice is None:
+        return False
+    profile_id, model_ids = choice
+    grant["models"] = {"llm": [{"profile_id": profile_id, "model_ids": model_ids}]}
+    grant["mcp_tools"] = []
+    grant["cli_apps"] = []
+    grant["exec_enabled"] = False
+    save_grant(user_id, grant)
+    return True
+
+
 def signup(payload: dict[str, Any], *, network: str, device: str) -> dict[str, Any]:
     """Create a demo student account. The caller logs in via /api/auth/login."""
-    from deeptutor.multi_user.grants import load_grant, save_grant
     from deeptutor.multi_user.identity import load_users
     from deeptutor.services.auth import AUTH_ENABLED, POCKETBASE_ENABLED, add_user, is_first_user
 
@@ -159,18 +215,7 @@ def signup(payload: dict[str, Any], *, network: str, device: str) -> dict[str, A
     if not user_id or record.get("role") != "student":
         raise StudentError("Account could not be created.", 500)
 
-    grant_cfg = settings["student_model_grant"]
-    if grant_cfg.get("profile_id") and grant_cfg.get("model_ids"):
-        grant = load_grant(user_id)
-        grant["models"] = {
-            "llm": [
-                {"profile_id": grant_cfg["profile_id"], "model_ids": list(grant_cfg["model_ids"])}
-            ]
-        }
-        grant["mcp_tools"] = []
-        grant["cli_apps"] = []
-        grant["exec_enabled"] = False
-        save_grant(user_id, grant)
+    model_ready = ensure_student_model_grant(user_id)
 
     now = utc_now()
     with transaction() as conn:
@@ -210,7 +255,7 @@ def signup(payload: dict[str, Any], *, network: str, device: str) -> dict[str, A
         "user_id": user_id,
         "username": username,
         "plan": "demo",
-        "model_ready": bool(grant_cfg.get("profile_id") and grant_cfg.get("model_ids")),
+        "model_ready": model_ready,
     }
 
 

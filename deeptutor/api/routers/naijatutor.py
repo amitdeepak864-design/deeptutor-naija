@@ -16,6 +16,7 @@ and platform with ``X-NaijaTutor-Platform`` (web/android/ios/windows).
 from __future__ import annotations
 
 from collections import defaultdict, deque
+import logging
 import time
 from typing import Any
 
@@ -43,6 +44,8 @@ from deeptutor.naijatutor.settings import (
     premium_price_kobo,
     save_admin_settings,
 )
+
+logger = logging.getLogger(__name__)
 
 public_router = APIRouter()
 student_router = APIRouter()
@@ -235,6 +238,11 @@ class SavedBody(BaseModel):
 @student_router.get("/me")
 async def me(request: Request, payload=Depends(require_auth)) -> dict[str, Any]:
     caller = caller_from(request, payload)
+    if not caller.is_admin:
+        try:  # students who joined before the AI model was set up get it now
+            student_service.ensure_student_model_grant(caller.user_id)
+        except Exception:
+            logger.warning("Could not apply the default student model grant", exc_info=True)
     status = usage_status(caller)
     return {
         "user_id": caller.user_id,

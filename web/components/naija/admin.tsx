@@ -570,8 +570,8 @@ export function SettingsTab() {
         </Card>
       ))}
       <Card>
-        <h2 className="mb-2 font-semibold">AI model for new students</h2>
-        <p className="mb-2 text-xs text-[var(--muted-foreground)]">Which model profile new student accounts may use (see Settings → Models for ids).</p>
+        <h2 className="mb-2 font-semibold">AI model for students</h2>
+        <p className="mb-2 text-xs text-[var(--muted-foreground)]">Leave both boxes empty (recommended): students automatically use the AI model you set up in Settings. Fill them in only to give students a different model.</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Profile id"><input className={inputClass} value={draft.student_model_grant?.profile_id ?? ""} onChange={(e) => setVal("student_model_grant", "profile_id", e.target.value)} /></Field>
           <Field label="Model ids (comma separated)"><input className={inputClass} value={(draft.student_model_grant?.model_ids ?? []).join(", ")} onChange={(e) => setVal("student_model_grant", "model_ids", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} /></Field>
