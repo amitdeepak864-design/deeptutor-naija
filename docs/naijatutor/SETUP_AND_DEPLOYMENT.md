@@ -18,6 +18,13 @@ and its Premium status are the same everywhere.
 
 Copy `.env.example` to `.env` and fill in the NaijaTutor section. **Never commit `.env`.**
 
+`.env` is read **only by Docker** (`compose.yaml`). `deeptutor start` ignores
+project `.env` files, so for a non-Docker start set these as real environment
+variables (systemd `Environment=`, your process manager, or `set` in a Windows
+batch file, as `NaijaTutor.bat` does). On a Windows PC, `NaijaTutor.bat` in the
+repository root does the whole local setup: it installs the Python packages,
+turns on logins and starts the app with `NAIJATUTOR_ENABLED=true`.
+
 | Variable | Required | Meaning |
 |---|---|---|
 | `NAIJATUTOR_ENABLED` | yes | `true` turns on demo limits, Premium and the `/naija` app rules |
