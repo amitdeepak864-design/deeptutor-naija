@@ -1,0 +1,21 @@
+# Principles of Accounts (JAMB) / Financial Accounting (WAEC, NECO)
+
+- Nature and purpose of accounting; users of accounting information; accounting concepts and conventions (going concern, consistency, prudence, accrual, entity, materiality) ★
+- Source documents; books of original entry (journals, cash book) ★
+- Double entry principle; ledger; trial balance and its limitations ★
+- Cash book: two- and three-column; petty cash (imprest) ★
+- Bank reconciliation statement ★
+- Errors and their correction; suspense account ★
+- Final accounts of a sole trader: trading, profit and loss account, balance sheet (statement of financial position) ★
+- Adjustments: accruals, prepayments, bad debts and provision for doubtful debts ★
+- Depreciation: straight line, reducing balance; disposal of assets ★
+- Control accounts (sales and purchases ledger) ★
+- Incomplete records and single entry ★
+- Manufacturing accounts ★
+- Partnership accounts: appropriation, current and capital accounts, admission/retirement ★
+- Company accounts: shares, debentures, published accounts basics ★
+- Not-for-profit organisations: receipts and payments, income and expenditure ★
+- Departmental and branch accounts (J)
+- Public sector accounting: sources of government revenue, consolidated revenue fund (J/W)
+- Interpretation of accounts: ratios (current ratio, gross/net profit margins) ★
+- Computerised accounting basics

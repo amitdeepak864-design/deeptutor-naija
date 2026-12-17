@@ -1,0 +1,23 @@
+# Economics
+
+- Basic concepts: scarcity, choice, scale of preference, opportunity cost ★; economic systems ★
+- Methods of analysis: tables, graphs, measures of central tendency and dispersion ★
+- Demand and supply: laws, determinants, shifts vs movements, equilibrium, price controls (ceiling and floor) ★
+- Elasticity: price, income, cross; calculations and determinants ★
+- Theory of consumer behaviour: utility (total, marginal, law of diminishing MU), consumer equilibrium, indifference curves (J)
+- Theory of production: factors of production, TP/AP/MP, law of variable proportions, returns to scale ★
+- Costs and revenue: fixed, variable, marginal, average; short and long run ★
+- Market structures: perfect competition, monopoly, monopolistic competition, oligopoly ★
+- Business organisations: sole proprietorship, partnership, companies, cooperatives, public enterprises; privatisation and commercialisation ★
+- Distributive trade; middlemen
+- National income: GDP, GNP, NNP; methods of measurement; problems in Nigeria ★
+- Money: functions, demand and supply of money, value of money, inflation and deflation ★
+- Financial institutions: CBN, commercial banks, development banks, capital and money markets, NGX (Nigerian Exchange) ★
+- Public finance: taxation (direct, indirect, canons), budget, public debt, revenue allocation in Nigeria ★
+- Economic growth and development; development planning in Nigeria
+- Agriculture in Nigeria: problems, policies ★; Industry: location of industries, industrialisation ★
+- Natural resources: petroleum in Nigeria, NNPC, OPEC ★
+- Population: theories (Malthus), structure, census in Nigeria ★
+- International trade: absolute and comparative advantage, terms of trade, balance of payments, exchange rates ★
+- International economic organisations: ECOWAS, AU, AfDB, IMF, World Bank, WTO, AfCFTA ★
+- Labour market: wages, trade unions, unemployment ★
