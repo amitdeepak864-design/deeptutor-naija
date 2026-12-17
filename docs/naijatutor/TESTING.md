@@ -13,6 +13,7 @@ container, and what was not. Nothing here claims more than that.
 | Python style | `ruff format --check .` | clean. `ruff check .` shows 3 errors that were already in upstream DeepTutor files, none in NaijaTutor code |
 | End-to-end, phone-sized browser | Local backend, web app and a **fake Paystack server**, driven by Playwright as a Pixel 7: signup, login, dashboard, CBT exam (answer, flag, save, go offline, reconnect, reload and resume, palette, submit confirmation, results, review), upgrade page, lessons, admin blocked for a student, admin tabs (overview, students, questions, payments, settings) | passed |
 | Payment flow, end to end | Checkout, verify before paying (stays demo), "pay" on the fake server, verify (Premium granted, receipt NTR-2026-000001) | passed **against the fake server only** |
+| Android build | Android SDK platform 37, JDK 21, Gradle 9.8.2: `npx cap sync android`, then `./gradlew assembleDebug assembleRelease bundleRelease` | **built**: `app-debug.apk` (4.7 MB), `app-release-unsigned.apk` and `app-release.aab` (unsigned, because no signing key exists yet). Checked with `aapt2`: app id `ng.naijatutor.app`, label "NaijaTutor AI", only the INTERNET permission, `allowBackup=false`, target SDK 37, no plain-HTTP traffic. **Not run** on a phone or emulator (none available here) |
 | Windows app navigation rules | `npm test` in `apps/windows` | passed |
 
 ## Not tested, or only partly tested
@@ -24,9 +25,9 @@ container, and what was not. Nothing here claims more than that.
   SETUP_AND_DEPLOYMENT.md.
 - **Real AI answers.** The question limit is tested at the turn-pipeline level. No
   language model was configured, so no real tutor answer was generated.
-- **Android APK/AAB.** The Capacitor project is generated and configured. The
-  Android SDK download host was blocked, so Gradle has not been run. Build with the
-  GitHub workflow `naijatutor-apps.yml` or Android Studio.
+- **Android on a real device.** Install `app-debug.apk` on a phone after you have
+  deployed the server, because the app loads your live site. Sign release builds with
+  your own key (see MOBILE_AND_DESKTOP.md).
 - **iOS.** It needs macOS and Xcode, which are not available here. The project is
   generated; purchase buttons are hidden in the iOS app (see MOBILE_AND_DESKTOP.md).
 - **Windows installer.** The NSIS `.exe` installer needs Wine on Linux, and Wine

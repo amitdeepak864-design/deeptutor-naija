@@ -27,6 +27,9 @@ for people who want a private, offline DeepTutor.
 Requirements: Node 24+ (the Capacitor 9 CLI requires it), JDK 21, Android SDK
 (platform 37 and build-tools) — easiest via Android Studio.
 
+These exact steps were run successfully on Linux (debug APK, unsigned release APK
+and AAB). The built app was not run on a device.
+
 ```bash
 cd apps/mobile && npm install
 ```
