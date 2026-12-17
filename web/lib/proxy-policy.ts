@@ -54,6 +54,9 @@ export function isAuthExempt(pathname: string): boolean {
   return (
     pathname.startsWith(LOGIN_PATH) ||
     pathname.startsWith("/register") ||
+    // NaijaTutor AI: public sign-up and legal pages.
+    pathname === "/signup" ||
+    pathname === "/naija/terms" ||
     pathname === HANDOFF_PATH ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon") ||

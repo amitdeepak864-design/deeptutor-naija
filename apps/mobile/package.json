@@ -1,0 +1,27 @@
+{
+  "name": "naijatutor-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NaijaTutor AI for Android and iOS: a Capacitor shell around the hosted NaijaTutor web app",
+  "license": "Apache-2.0",
+  "scripts": {
+    "sync": "cap sync",
+    "android:open": "cap open android",
+    "ios:open": "cap open ios",
+    "android:apk": "cap sync android && cd android && ./gradlew assembleRelease",
+    "android:aab": "cap sync android && cd android && ./gradlew bundleRelease",
+    "android:debug": "cap sync android && cd android && ./gradlew assembleDebug",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/splash-screen": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0"
+  }
+}

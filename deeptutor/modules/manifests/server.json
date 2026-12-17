@@ -350,6 +350,39 @@
       },
       "auth": "public",
       "order": 842
+    },
+    {
+      "reference": "deeptutor.api.routers.naijatutor:public_router",
+      "options": {
+        "prefix": "/api/naijatutor/public",
+        "tags": [
+          "naijatutor"
+        ]
+      },
+      "auth": "public",
+      "order": 900
+    },
+    {
+      "reference": "deeptutor.api.routers.naijatutor:admin_router",
+      "options": {
+        "prefix": "/api/naijatutor/admin",
+        "tags": [
+          "naijatutor-admin"
+        ]
+      },
+      "auth": "admin",
+      "order": 901
+    },
+    {
+      "reference": "deeptutor.api.routers.naijatutor:student_router",
+      "options": {
+        "prefix": "/api/naijatutor",
+        "tags": [
+          "naijatutor"
+        ]
+      },
+      "auth": "authenticated",
+      "order": 902
     }
   ],
   "commands": [],

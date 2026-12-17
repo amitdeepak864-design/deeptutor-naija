@@ -245,7 +245,9 @@ def timetable(
             focus = "Past-question style practice; one full timed mock per week"
         else:
             focus = "Syllabus coverage: high-yield (★) topics first, then weakest topics"
-        plan.append({"week": i + 1, "starts": start.isoformat(), "focus": focus, "hours": per_subject})
+        plan.append(
+            {"week": i + 1, "starts": start.isoformat(), "focus": focus, "hours": per_subject}
+        )
     return {
         "days_left": days,
         "weeks": weeks,
@@ -269,7 +271,9 @@ def _kv(items: Sequence[str], cast=str) -> dict:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.add_argument("--json", action="store_true", help="print JSON")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -311,7 +315,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         if args.cmd == "grade":
             grade, remark = waec_grade(args.score)
-            result = {"score": args.score, "grade": grade, "remark": remark, "credit": grade in CREDIT_GRADES}
+            result = {
+                "score": args.score,
+                "grade": grade,
+                "remark": remark,
+                "credit": grade in CREDIT_GRADES,
+            }
             text = f"{args.score:g}% → {grade} ({remark}){' — credit' if result['credit'] else ''}"
         elif args.cmd == "utme":
             total = utme_total(args.scores)
@@ -320,35 +329,51 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.cutoff is not None:
                 gap = total - args.cutoff
                 result.update(cutoff=args.cutoff, meets_cutoff=gap >= 0, margin=gap)
-                text += f" — {'meets' if gap >= 0 else 'below'} cut-off {args.cutoff:g} by {abs(gap):g}"
+                text += (
+                    f" — {'meets' if gap >= 0 else 'below'} cut-off {args.cutoff:g} by {abs(gap):g}"
+                )
         elif args.cmd == "aggregate":
             r = aggregate(
-                model=args.model, utme=args.utme, putme=args.putme, olevel=args.olevel,
-                target=args.target, utme_weight=args.utme_weight,
-                putme_weight=args.putme_weight, olevel_weight=args.olevel_weight,
+                model=args.model,
+                utme=args.utme,
+                putme=args.putme,
+                olevel=args.olevel,
+                target=args.target,
+                utme_weight=args.utme_weight,
+                putme_weight=args.putme_weight,
+                olevel_weight=args.olevel_weight,
             )
             result = r.__dict__
             if r.aggregate is not None:
                 text = f"Aggregate ({r.model}): {r.aggregate}/100  components: {r.components}"
             else:
                 verdict = "achievable" if r.feasible else "NOT achievable even with 100%"
-                text = (f"For aggregate {args.target}: need {r.needed_putme_percent}% in post-UTME "
-                        f"({verdict}). Components so far: {r.components}")
+                text = (
+                    f"For aggregate {args.target}: need {r.needed_putme_percent}% in post-UTME "
+                    f"({verdict}). Components so far: {r.components}"
+                )
         elif args.cmd == "olevel":
             result = olevel_check(_kv(args.results), args.require)
-            text = (f"Credits: {result['credit_count']} ({', '.join(result['credits']) or 'none'}); "
-                    f"English & Maths credited: {result['english_and_maths_credited']}; "
-                    f"missing required: {', '.join(result['missing_required_credits']) or 'none'}; "
-                    f"meets five-credit rule: {result['meets_five_credits_rule']}")
+            text = (
+                f"Credits: {result['credit_count']} ({', '.join(result['credits']) or 'none'}); "
+                f"English & Maths credited: {result['english_and_maths_credited']}; "
+                f"missing required: {', '.join(result['missing_required_credits']) or 'none'}; "
+                f"meets five-credit rule: {result['meets_five_credits_rule']}"
+            )
         else:
             result = timetable(
-                exam_date=args.exam_date, hours_per_day=args.hours_per_day,
-                subjects=_kv(args.subject, int), today=args.today, rest_days_per_week=args.rest_days,
+                exam_date=args.exam_date,
+                hours_per_day=args.hours_per_day,
+                subjects=_kv(args.subject, int),
+                today=args.today,
+                rest_days_per_week=args.rest_days,
             )
-            lines = [f"{result['days_left']} days ({result['weeks']} weeks) left; "
-                     f"{result['weekly_hours']:g} study hours a week.",
-                     "Hours per subject each week: "
-                     + ", ".join(f"{k} {v:g}h" for k, v in result["hours_per_subject_per_week"].items())]
+            lines = [
+                f"{result['days_left']} days ({result['weeks']} weeks) left; "
+                f"{result['weekly_hours']:g} study hours a week.",
+                "Hours per subject each week: "
+                + ", ".join(f"{k} {v:g}h" for k, v in result["hours_per_subject_per_week"].items()),
+            ]
             lines += [f"Week {w['week']} ({w['starts']}): {w['focus']}" for w in result["plan"]]
             text = "\n".join(lines)
     except ValueError as exc:

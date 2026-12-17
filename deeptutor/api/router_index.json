@@ -1,5 +1,5 @@
 {
-  "fingerprint": "5f8ffa73cb14c866ac544ef1df52ad689de2f006ec443b293ac6d78d6e1cb5f9",
+  "fingerprint": "0778bfc9446d45b589a264708722a9c592a61bae08e9cc5ad337527c22cfcc66",
   "routers": {
     "deeptutor.api.routers.auth:router": [
       {
@@ -6097,6 +6097,372 @@
         "kind": "http",
         "methods": [
           "POST"
+        ]
+      }
+    ],
+    "deeptutor.api.routers.naijatutor:public_router": [
+      {
+        "path": "/config",
+        "name": "public_config",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/signup",
+        "name": "signup",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/terms",
+        "name": "terms",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/exam-calendar",
+        "name": "exam_calendar",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/paystack/webhook",
+        "name": "paystack_webhook",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      }
+    ],
+    "deeptutor.api.routers.naijatutor:admin_router": [
+      {
+        "path": "/overview",
+        "name": "admin_overview",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/students",
+        "name": "admin_students",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/students/{user_id}",
+        "name": "admin_student",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/students/{user_id}/premium",
+        "name": "admin_premium",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/payments",
+        "name": "admin_payments",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/payments/{reference}/reverify",
+        "name": "admin_reverify",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/settings",
+        "name": "admin_get_settings",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/settings",
+        "name": "admin_put_settings",
+        "kind": "http",
+        "methods": [
+          "PUT"
+        ]
+      },
+      {
+        "path": "/questions",
+        "name": "admin_questions",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/questions",
+        "name": "admin_create_question",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/questions/{question_id}",
+        "name": "admin_update_question",
+        "kind": "http",
+        "methods": [
+          "PUT"
+        ]
+      },
+      {
+        "path": "/questions/{question_id}",
+        "name": "admin_delete_question",
+        "kind": "http",
+        "methods": [
+          "DELETE"
+        ]
+      },
+      {
+        "path": "/questions/import",
+        "name": "admin_import",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/lessons",
+        "name": "admin_create_lesson",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/lessons/{lesson_id}",
+        "name": "admin_update_lesson",
+        "kind": "http",
+        "methods": [
+          "PUT"
+        ]
+      },
+      {
+        "path": "/exam-events",
+        "name": "admin_create_event",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/exam-events/{event_id}",
+        "name": "admin_update_event",
+        "kind": "http",
+        "methods": [
+          "PUT"
+        ]
+      },
+      {
+        "path": "/exam-events/{event_id}",
+        "name": "admin_delete_event",
+        "kind": "http",
+        "methods": [
+          "DELETE"
+        ]
+      },
+      {
+        "path": "/audit",
+        "name": "admin_audit",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/ai-usage",
+        "name": "admin_ai_usage",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      }
+    ],
+    "deeptutor.api.routers.naijatutor:student_router": [
+      {
+        "path": "/me",
+        "name": "me",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/dashboard",
+        "name": "dashboard",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/profile",
+        "name": "update_profile",
+        "kind": "http",
+        "methods": [
+          "PUT"
+        ]
+      },
+      {
+        "path": "/study-plan",
+        "name": "study_plan",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/performance",
+        "name": "performance",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/payments/checkout",
+        "name": "checkout",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/payments/verify/{reference}",
+        "name": "verify_payment",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/payments",
+        "name": "my_payments",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/payments/{reference}/receipt",
+        "name": "receipt",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/cbt/catalog",
+        "name": "cbt_catalog",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/cbt/attempts",
+        "name": "cbt_start",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/cbt/attempts",
+        "name": "cbt_history",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/cbt/attempts/{attempt_id}",
+        "name": "cbt_get",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/cbt/attempts/{attempt_id}",
+        "name": "cbt_save",
+        "kind": "http",
+        "methods": [
+          "PATCH"
+        ]
+      },
+      {
+        "path": "/cbt/attempts/{attempt_id}/check/{question_id}",
+        "name": "cbt_check",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/cbt/attempts/{attempt_id}/submit",
+        "name": "cbt_submit",
+        "kind": "http",
+        "methods": [
+          "POST"
+        ]
+      },
+      {
+        "path": "/cbt/saved/{question_id}",
+        "name": "cbt_toggle_saved",
+        "kind": "http",
+        "methods": [
+          "PUT"
+        ]
+      },
+      {
+        "path": "/cbt/saved",
+        "name": "cbt_saved",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/lessons",
+        "name": "lessons",
+        "kind": "http",
+        "methods": [
+          "GET"
+        ]
+      },
+      {
+        "path": "/lessons/{lesson_id}",
+        "name": "lesson",
+        "kind": "http",
+        "methods": [
+          "GET"
         ]
       }
     ],

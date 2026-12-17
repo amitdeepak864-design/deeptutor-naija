@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NaijaTutor AI</string>
+    <string name="title_activity_main">NaijaTutor AI</string>
+    <string name="package_name">ng.naijatutor.app</string>
+    <string name="custom_url_scheme">ng.naijatutor.app</string>
+</resources>

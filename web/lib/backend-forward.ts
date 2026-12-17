@@ -1,4 +1,9 @@
 export const FRONTEND_HOST_HEADER = "x-deeptutor-frontend-host";
+// NaijaTutor: real client IP for sign-up and demo-abuse limits. Set only from
+// the first X-Forwarded-For hop when the operator declares a trusted reverse
+// proxy (NAIJATUTOR_TRUST_PROXY_HEADERS=true); the backend accepts it only
+// from the trusted frontend peer.
+export const CLIENT_IP_HEADER = "x-naijatutor-client-ip";
 
 const UNTRUSTED_FORWARD_HEADERS = [
   "connection",
@@ -14,6 +19,7 @@ const UNTRUSTED_FORWARD_HEADERS = [
   "x-host",
   "x-original-host",
   FRONTEND_HOST_HEADER,
+  CLIENT_IP_HEADER,
 ];
 
 export function prepareBackendForwardHeaders(
@@ -24,6 +30,7 @@ export function prepareBackendForwardHeaders(
   // and source deployments. The HTTP Host header carries the requested
   // frontend host through Next's proxy, including when TLS ends upstream.
   const frontendHost = source.get("host");
+  const clientIp = trustedClientIp(source);
   const headers = new Headers(source);
   const connectionTokens = (headers.get("connection") || "")
     .split(",")
@@ -45,5 +52,14 @@ export function prepareBackendForwardHeaders(
     headers.set("upgrade", "websocket");
   }
   if (frontendHost) headers.set(FRONTEND_HOST_HEADER, frontendHost);
+  if (clientIp) headers.set(CLIENT_IP_HEADER, clientIp);
   return headers;
+}
+
+function trustedClientIp(source: Headers): string {
+  const trust = (process.env.NAIJATUTOR_TRUST_PROXY_HEADERS || "").trim().toLowerCase();
+  if (trust !== "true" && trust !== "1") return "";
+  const forwarded = source.get("x-forwarded-for") || source.get("x-real-ip") || "";
+  const first = forwarded.split(",")[0]?.trim() || "";
+  return /^[0-9a-fA-F:.]{2,45}$/.test(first) ? first : "";
 }

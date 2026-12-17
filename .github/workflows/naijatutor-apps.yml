@@ -1,0 +1,82 @@
+# Builds the NaijaTutor AI apps on GitHub's runners. Manual only (Actions tab →
+# "NaijaTutor apps" → Run workflow), so it never spends minutes on every push.
+# Unsigned outputs are uploaded as workflow artifacts. Release signing for
+# Android needs repository secrets (see docs/naijatutor/MOBILE_AND_DESKTOP.md).
+name: NaijaTutor apps
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_url:
+        description: "Public https URL of your NaijaTutor server"
+        required: true
+        default: "https://naijatutor.example.ng"
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Point the app at the server
+        shell: bash
+        env:
+          APP_URL: ${{ inputs.app_url }}
+        run: node -e "require('fs').writeFileSync('app-config.json', JSON.stringify({appUrl: process.env.APP_URL}, null, 2))"
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naijatutor-windows-installer
+          path: apps/windows/dist/*.exe
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - name: Sync web shell
+        env:
+          NAIJATUTOR_APP_URL: ${{ inputs.app_url }}
+        run: npx cap sync android
+      - name: Restore release keystore (optional)
+        env:
+          KEYSTORE_B64: ${{ secrets.NAIJATUTOR_ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.NAIJATUTOR_ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.NAIJATUTOR_ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.NAIJATUTOR_ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$RUNNER_TEMP/release.jks" "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/keystore.properties
+          fi
+      - name: Build APK and AAB
+        working-directory: apps/mobile/android
+        run: ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naijatutor-android
+          path: |
+            apps/mobile/android/app/build/outputs/apk/**/*.apk
+            apps/mobile/android/app/build/outputs/bundle/**/*.aab

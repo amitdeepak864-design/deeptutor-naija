@@ -594,6 +594,13 @@ class _WsAuthFailed:
 ws_auth_failed: _WsAuthFailed = _WsAuthFailed()
 
 
+def _install_naijatutor_client(ws) -> None:
+    """Record hashed device/network hints for NaijaTutor's AI-question quota."""
+    from deeptutor.naijatutor import clientinfo
+
+    clientinfo.install(ws, TRUSTED_FRONTEND_PROXY_IPS)
+
+
 async def ws_require_auth(ws: WebSocket) -> _CtxToken | _WsAuthFailed:
     """Authenticate a WebSocket connection and set the user ContextVar.
 
@@ -623,6 +630,7 @@ async def ws_require_auth(ws: WebSocket) -> _CtxToken | _WsAuthFailed:
             await ws.close(code=4001)
             return ws_auth_failed
     user_token = _install_current_user(payload)
+    _install_naijatutor_client(ws)
     try:
         _install_request_workspace(ws)
     except HTTPException:

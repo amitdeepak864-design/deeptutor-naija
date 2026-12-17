@@ -1,0 +1,39 @@
+{
+  "name": "naijatutor-windows",
+  "productName": "NaijaTutor AI",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NaijaTutor AI for Windows: a thin, secure window onto the hosted NaijaTutor web app",
+  "license": "Apache-2.0",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "ng.naijatutor.desktop",
+    "productName": "NaijaTutor AI",
+    "copyright": "NaijaTutor AI. Built on DeepTutor (Apache-2.0).",
+    "files": ["src/**/*", "app-config.json", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NaijaTutor AI",
+      "license": "build/license.txt"
+    }
+  }
+}

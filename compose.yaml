@@ -180,6 +180,16 @@ services:
       - TZ=${TZ:-UTC}
       - DEEPTUTOR_WORKSPACE_ROOT=/workspace
       - DEEPTUTOR_WORKSPACE_ALLOWED_ROOTS=/workspace
+      # NaijaTutor AI (values come from .env; see .env.example). The SQLite
+      # database lives under ./data/system/naijatutor and is backed up with ./data.
+      - NAIJATUTOR_ENABLED=${NAIJATUTOR_ENABLED:-false}
+      - NAIJATUTOR_PUBLIC_URL=${NAIJATUTOR_PUBLIC_URL:-}
+      - NAIJATUTOR_PREMIUM_PRICE_KOBO=${NAIJATUTOR_PREMIUM_PRICE_KOBO:-150000}
+      - NAIJATUTOR_HASH_SALT=${NAIJATUTOR_HASH_SALT:-}
+      - NAIJATUTOR_TRUST_PROXY_HEADERS=${NAIJATUTOR_TRUST_PROXY_HEADERS:-false}
+      - PAYSTACK_SECRET_KEY=${PAYSTACK_SECRET_KEY:-}
+      - PAYSTACK_PUBLIC_KEY=${PAYSTACK_PUBLIC_KEY:-}
+      - PAYSTACK_BASE_URL=${PAYSTACK_BASE_URL:-https://api.paystack.co}
       # Local LLM (LM Studio / Ollama / vLLM) base URLs in
       # data/user/settings/model_catalog.json should use
       # `http://host.containers.internal:PORT` (podman) — NOT localhost,

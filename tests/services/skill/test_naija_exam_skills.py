@@ -56,13 +56,19 @@ def test_skill_cross_references_resolve() -> None:
             if "<" in rel:
                 continue
             assert (skill_dir / rel).is_file(), f"{name}: missing {rel}"
-        for other, rel in re.findall(r"`([a-z-]+)/((?:references|scripts)/[\w./-]+\.(?:md|py))`", text):
+        for other, rel in re.findall(
+            r"`([a-z-]+)/((?:references|scripts)/[\w./-]+\.(?:md|py))`", text
+        ):
             if other in NAIJA_SKILLS:
-                assert (BUILTIN_SKILLS_ROOT / other / rel).is_file(), f"{name}: missing {other}/{rel}"
+                assert (BUILTIN_SKILLS_ROOT / other / rel).is_file(), (
+                    f"{name}: missing {other}/{rel}"
+                )
 
 
 def test_question_bank_format() -> None:
-    files = sorted(p for p in QUESTIONS_DIR.glob("*.md") if p.name not in {"README.md", "theory.md"})
+    files = sorted(
+        p for p in QUESTIONS_DIR.glob("*.md") if p.name not in {"README.md", "theory.md"}
+    )
     assert len(files) >= 10
     for path in files:
         text = path.read_text(encoding="utf-8")
@@ -70,12 +76,18 @@ def test_question_bank_format() -> None:
         assert len(blocks) == 10, path.name
         for block in blocks:
             for letter in "ABCD":
-                assert re.search(rf"(^|\s){letter}\. \S", block), f"{path.name}: option {letter} missing"
-            assert re.search(r"^\*\*Answer:\*\* [ABCD](\.$| — \S)", block, flags=re.M), f"{path.name}: bad answer line"
+                assert re.search(rf"(^|\s){letter}\. \S", block), (
+                    f"{path.name}: option {letter} missing"
+                )
+            assert re.search(r"^\*\*Answer:\*\* [ABCD](\.$| — \S)", block, flags=re.M), (
+                f"{path.name}: bad answer line"
+            )
 
 
 def test_persona_preset_is_bundled() -> None:
-    meta, body = split_frontmatter((PRESETS_DIR / "naija-exam-coach" / "PERSONA.md").read_text(encoding="utf-8"))
+    meta, body = split_frontmatter(
+        (PRESETS_DIR / "naija-exam-coach" / "PERSONA.md").read_text(encoding="utf-8")
+    )
     assert meta["name"] == "naija-exam-coach"
     assert meta["description"]
     assert "expo" in body
@@ -83,7 +95,17 @@ def test_persona_preset_is_bundled() -> None:
 
 @pytest.mark.parametrize(
     ("score", "grade"),
-    [(100, "A1"), (75, "A1"), (74.5, "B2"), (63, "C4"), (50, "C6"), (49, "D7"), (40, "E8"), (39, "F9"), (0, "F9")],
+    [
+        (100, "A1"),
+        (75, "A1"),
+        (74.5, "B2"),
+        (63, "C4"),
+        (50, "C6"),
+        (49, "D7"),
+        (40, "E8"),
+        (39, "F9"),
+        (0, "F9"),
+    ],
 )
 def test_waec_grade_bands(score: float, grade: str) -> None:
     assert tools.waec_grade(score)[0] == grade
@@ -115,7 +137,13 @@ def test_weighted_and_olevel_aggregates() -> None:
     r = tools.aggregate(model="olevel", utme=400, olevel=["A1"] * 5)
     assert r.aggregate == 100.0
     with pytest.raises(ValueError):
-        tools.aggregate(model="weighted", utme=260, putme=65, olevel=["A1", "B2", "B3", "C4", "A1"], utme_weight=60)
+        tools.aggregate(
+            model="weighted",
+            utme=260,
+            putme=65,
+            olevel=["A1", "B2", "B3", "C4", "A1"],
+            utme_weight=60,
+        )
 
 
 def test_olevel_check() -> None:

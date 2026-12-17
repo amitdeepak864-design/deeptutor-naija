@@ -54,8 +54,9 @@ const fontHangul = localFont({
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export const metadata: Metadata = {
-  title: "DeepTutor",
-  description: "Agent-native intelligent learning companion",
+  title: "NaijaTutor AI",
+  description: "AI tutor and CBT practice for JAMB, WAEC, NECO and Post-UTME — built on DeepTutor.",
+  applicationName: "NaijaTutor AI",
   icons: {
     icon: [
       { url: "/brand/favicon-16x16.png", sizes: "16x16", type: "image/png" },

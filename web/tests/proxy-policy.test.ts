@@ -228,3 +228,11 @@ test("classifyToken honors expiry and accepts unexpired / expiry-less tokens", (
   assert.equal(classifyToken(makeToken({ exp: nowSec - 1 }), now), "expired");
   assert.equal(classifyToken(makeToken({}), now), "valid"); // no exp claim
 });
+
+test("isAuthExempt allows NaijaTutor sign-up and terms, but not the student area", () => {
+  assert.equal(isAuthExempt("/signup"), true);
+  assert.equal(isAuthExempt("/naija/terms"), true);
+  assert.equal(isAuthExempt("/naija"), false);
+  assert.equal(isAuthExempt("/naija/admin"), false);
+  assert.equal(isAuthExempt("/signup-admin"), false);
+});

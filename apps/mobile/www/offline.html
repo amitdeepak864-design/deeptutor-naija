@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NaijaTutor AI — offline</title>
+  <link rel="stylesheet" href="offline.css" />
+</head>
+<body>
+  <main>
+    <div class="mark">NT</div>
+    <h1>You are offline</h1>
+    <p>NaijaTutor AI needs the internet to load. If you were in a CBT test, your answers are kept on this phone and will be sent when you reconnect.</p>
+    <button id="retry" type="button">Try again</button>
+  </main>
+  <script>
+    document.getElementById("retry").addEventListener("click", function () {
+      window.history.length > 1 ? window.history.back() : window.location.reload();
+    });
+    window.addEventListener("online", function () {
+      window.history.length > 1 ? window.history.back() : window.location.reload();
+    });
+  </script>
+</body>
+</html>

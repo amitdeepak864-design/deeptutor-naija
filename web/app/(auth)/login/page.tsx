@@ -14,7 +14,7 @@ function LoginPageContent() {
   const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = normalizeInternalReturnPath(searchParams.get("next"));
+  const next = normalizeInternalReturnPath(searchParams.get("next"), "/naija");
   const resolvedNext = useCallback(
     () =>
       inheritLoginHash(
@@ -69,7 +69,7 @@ function LoginPageContent() {
       {/* Logo / Title */}
       <div className="text-center mb-8">
         <h1 className="font-serif text-2xl font-semibold text-[var(--foreground)] tracking-tight">
-          DeepTutor
+          NaijaTutor <span style={{ color: "#0b7a3e" }}>AI</span>
         </h1>
         <p className="mt-1 text-sm text-[var(--muted-foreground)]">
           {t("Sign in to your account")}
@@ -159,7 +159,7 @@ function LoginPageContent() {
       <p className="mt-6 text-center text-sm text-[var(--muted-foreground)]">
         {t("Don't have an account?")}{" "}
         <Link
-          href="/register"
+          href="/signup"
           className="text-[var(--primary)] hover:underline font-medium"
         >
           {t("Create one")}
@@ -167,7 +167,7 @@ function LoginPageContent() {
       </p>
 
       <p className="mt-3 text-center text-xs text-[var(--muted-foreground)]">
-        {t("DeepTutor · Agent-Native Learning")}
+        NaijaTutor AI · built on DeepTutor (Apache-2.0)
       </p>
     </div>
   );

@@ -11,6 +11,7 @@ import {
 } from "@/contracts/parse/turn-command";
 import { parseTurnEvent } from "@/contracts/parse/turn-event";
 import { scopedUrl } from "@/lib/workspace-scope";
+import { withNaijaDevice } from "@/lib/naija/device";
 import { NO_LLM_ACCESS } from "../model/protocol";
 
 import {
@@ -149,7 +150,7 @@ export class TurnRuntimeClient {
 
   constructor(options: TurnRuntimeClientOptions) {
     this.options = {
-      url: scopedUrl("/ws"),
+      url: withNaijaDevice(scopedUrl("/ws")),
       socketFactory: browserSocketFactory,
       scheduler: defaultScheduler,
       random: Math.random,

@@ -7,6 +7,11 @@ Everything else in DeepTutor (chat, quizzes, knowledge bases, Mastery Path, note
 question bank, Reading) works as before. The new layer teaches all of them how JAMB and
 WAEC work.
 
+> **NaijaTutor AI.** This repository now also contains NaijaTutor AI: student
+> accounts, a free demo with daily limits, a ₦1,500 one-time Premium paid through
+> Paystack, a mobile CBT exam centre, student and admin dashboards, and Android, iOS
+> and Windows app wrappers. Start with [docs/naijatutor/README.md](docs/naijatutor/README.md).
+
 ## What's included
 
 | Piece | Where | What it does |

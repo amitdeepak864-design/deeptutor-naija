@@ -811,6 +811,9 @@ class TurnRequestPreparer:
                     "reading_material_id": "",
                 }
             )
+        # NaijaTutor: charge the AI-question allowance only once every check
+        # above (workspace, model access, capability) has passed.
+        _charge_naijatutor_ai_question()
         lease = None
         if self.coordinator is not None:
             turn_id = f"turn_{int(time.time() * 1000)}_{uuid.uuid4().hex[:10]}"
@@ -1325,3 +1328,32 @@ class TurnRequestPreparer:
             replace_assistant_message_id=replace_assistant_message_id,
             persist_llm_selection_only=replay_snapshot,
         )
+
+
+def _charge_naijatutor_ai_question() -> None:
+    """Spend one NaijaTutor AI question for a non-admin account, or refuse the turn.
+
+    Enforced on the server for every chat turn (new or regenerated), so the demo
+    limit cannot be bypassed from the browser. No-op when NaijaTutor or
+    multi-user auth is off.
+    """
+    from deeptutor.naijatutor.settings import enabled
+    from deeptutor.services.auth import AUTH_ENABLED
+
+    if not (enabled() and AUTH_ENABLED):
+        return
+    from deeptutor.multi_user.context import get_current_user_or_none
+    from deeptutor.naijatutor import clientinfo
+    from deeptutor.naijatutor.access import Caller, QuotaExceeded, consume
+
+    user = get_current_user_or_none()
+    if user is None or user.is_admin:
+        return
+    device, network = clientinfo.current()
+    try:
+        consume(
+            Caller(user_id=user.id, username=user.username, device=device, network=network),
+            "ai_question",
+        )
+    except QuotaExceeded as exc:
+        raise RuntimeError(str(exc)) from exc
